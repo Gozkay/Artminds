@@ -1,0 +1,7 @@
+digraph G { rankdir=LR; graph [fontname="Helvetica", bgcolor="white", pad=0.3]; node [fontname="Helvetica", fontsize=11, style="filled", fillcolor="#f6f1e4", color="#8a5a00"]; edge [fontname="Helvetica", fontsize=9, color="#555555"];
+ G [label="Guest", shape=box, style="rounded,filled"]; M [label="Member", shape=box, style="rounded,filled"]; A [label="Admin", shape=box, style="rounded,filled"];
+ node [shape=ellipse];
+ a [label="Browse + filter paintings"]; b [label="Search (natural language,\nsemantic)"]; c [label="View details,\ndownload PDF / Word"]; d [label="Ask the assistant"]; e [label="Upload a painting\nfor analysis"]; f [label="View style insights"];
+ g [label="Register / sign in"]; h [label="Save favourites"]; i [label="Dashboard +\nrecommendations"]; j [label="Edit preferences,\nkeep chat history"]; k [label="Manage artworks, artists,\ncategories, users"];
+ G -> a; G -> b; G -> c; G -> d; G -> e; G -> f; M -> g; M -> h; M -> i; M -> j; M -> a [style=dotted]; M -> b [style=dotted]; A -> k;
+}

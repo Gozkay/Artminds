@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Design tokens. Light theme follows the Stitch screens; dark theme follows the original dark mockup. */
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-2: #eef0f7;
+  --ink: #14182b;
+  --muted: #5b6278;
+  --line: #dfe3ee;
+  --gold: #8a5a00;
+  --gold-ink: #ffffff;
+  --gold-soft: #f6e8c4;
+  --ai-from: #5b5bf0;
+  --ai-to: #8b5cf6;
+  --ok: #15803d;
+  --danger: #b42318;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #141a2e;
+  --surface-2: #1b2340;
+  --ink: #f5f2ea;
+  --muted: #9aa3b8;
+  --line: #2a3354;
+  --gold: #f2b544;
+  --gold-ink: #1a1304;
+  --gold-soft: #3a2f12;
+  --ok: #4ade80;
+  --danger: #f87171;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-soft: var(--gold-soft);
+  --color-ai-from: var(--ai-from);
+  --color-ai-to: var(--ai-to);
+  --color-ok: var(--ok);
+  --color-danger: var(--danger);
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .font-display { font-family: var(--font-serif); letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+.btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .65rem 1.1rem; border-radius: .6rem; font-weight: 600; font-size: .9rem; transition: background .2s, opacity .2s, border-color .2s; cursor: pointer; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-gold { background: var(--gold); color: var(--gold-ink); }
+.btn-gold:hover:not(:disabled) { opacity: .9; }
+.btn-ai { background: linear-gradient(135deg, var(--ai-from), var(--ai-to)); color: #fff; }
+.btn-ai:hover:not(:disabled) { opacity: .92; }
+.btn-outline { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.btn-outline:hover:not(:disabled) { border-color: var(--gold); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+.chip { display: inline-flex; align-items: center; gap: .25rem; padding: .2rem .65rem; border-radius: 999px; font-size: .75rem; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+.chip-gold { background: var(--gold-soft); color: var(--gold); border-color: transparent; }
+.chip-ai { background: color-mix(in srgb, var(--ai-from) 14%, transparent); color: var(--ai-from); border-color: transparent; }
+[data-theme="dark"] .chip-ai { color: #b7b4ff; }
+.input { width: 100%; padding: .65rem .9rem; border-radius: .6rem; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+.input::placeholder { color: var(--muted); }
+.input:focus { outline: 2px solid var(--gold); outline-offset: 0; border-color: transparent; }
+.skeleton { background: linear-gradient(90deg, var(--surface-2), var(--line), var(--surface-2)); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: .75rem; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } html { scroll-behavior: auto; } * { transition: none !important; } }
+}
+
+.scan { position: absolute; inset: 0; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--ai-to) 45%, transparent), transparent); height: 35%; animation: scan 1.6s ease-in-out infinite; }
+@keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(300%); } }

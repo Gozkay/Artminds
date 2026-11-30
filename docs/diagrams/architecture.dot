@@ -1,0 +1,10 @@
+digraph G { rankdir=TB; graph [fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.5]; node [fontname="Helvetica", fontsize=14, style="filled", fillcolor="#f6f1e4", color="#8a5a00"]; edge [fontname="Helvetica", fontsize=12, color="#555555"];
+ U [label="User (browser)", shape=box, style="rounded,filled"];
+ R [label="React + Vite + Tailwind CSS\nSingle Page Application", shape=box];
+ D [label="Django REST Framework API\naccounts · artworks · gallery · activity · recommendations\nassistant · recognition · analytics", shape=box, fillcolor="#e8ebfa", color="#5b5bf0"];
+ P [label="PostgreSQL", shape=cylinder, fillcolor="#e3f1e6", color="#2f7d4a"];
+ M [label="media/\nimages", shape=folder, fillcolor="#e3f1e6", color="#2f7d4a"];
+ C [label="OpenCV\ncolours · features\nk-NN", shape=box, fillcolor="#fde9e9", color="#b42318"];
+ L [label="Optional LLM /\nembeddings API", shape=box, style="dashed,filled", fillcolor="#f3f3f3", color="#777777"];
+ U -> R [label=" HTTPS"]; R -> D [label=" JSON + token auth"]; D -> P [label="ORM"]; D -> M; D -> C; D -> L [style=dashed, label="server-side key only"];
+}

@@ -1,0 +1,7 @@
+digraph G { rankdir=TB; graph [fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.5]; node [fontname="Helvetica", fontsize=14, style="filled", fillcolor="#f6f1e4", color="#8a5a00"]; edge [fontname="Helvetica", fontsize=12, color="#555555"]; node [shape=record, fontsize=13]; edge [arrowhead=crow, dir=both, arrowtail=tee];
+ User [label="{User|id\lusername\l}"]; Category [label="{Category|name\lslug\l}"]; Artwork [label="{Artwork|title\lstyle\l...\l}", fillcolor="#fff3cf"];
+ Feat [label="{ArtworkFeature|vector (OpenCV)\l}"]; Emb [label="{ArtworkEmbedding|model\ltext_hash\lvector (API)\l}"];
+ Ana [label="{ArtworkAnalysis|image\ldetected_style\ldominant_colors\lconfidence\lmethod\lresult\l}"];
+ Conv [label="{ChatConversation|title\lupdated_at\l}"]; Msg [label="{ChatMessage|role\lcontent\lartwork_ids\lsource\l}"];
+ Artwork -> Feat [arrowhead=none, label="1:1"]; Artwork -> Emb [arrowhead=none, label="1:1"]; User -> Ana [label="0..N"]; Ana -> Category [arrowhead=none, label="detected as N:1"]; User -> Conv [label="1:N"]; Conv -> Msg [label="1:N"];
+}

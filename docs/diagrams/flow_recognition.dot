@@ -1,0 +1,5 @@
+digraph G { rankdir=TB; graph [fontname="Helvetica", bgcolor="white", pad=0.3]; node [fontname="Helvetica", fontsize=11, style="filled", fillcolor="#f6f1e4", color="#8a5a00"]; edge [fontname="Helvetica", fontsize=9, color="#555555"]; node [shape=box, style="rounded,filled"];
+ s [label="Start: choose image", shape=oval]; d1 [label="JPG / PNG / WEBP\nand ≤ 10 MB?", shape=diamond]; err [label="Show error", fillcolor="#fde9e9"]; up [label="Upload to API"]; d2 [label="Decodable image,\n≥ 64 px per side?", shape=diamond];
+ col [label="OpenCV k-means:\ndominant colours"]; ft [label="OpenCV features:\nHSV histogram, edges, texture"]; d3 [label="Vision LLM\nconfigured?", shape=diamond]; llm [label="LLM style + category"]; knn [label="k-NN vote against\ngallery catalogue"]; sim [label="Find similar paintings"]; out [label="Save analysis; show results\n+ method label", shape=oval, fillcolor="#e3f1e6"];
+ s -> d1; d1 -> err [label="no"]; d1 -> up [label="yes"]; up -> d2; d2 -> err [label="no"]; d2 -> col [label="yes"]; col -> ft -> d3; d3 -> llm [label="yes"]; d3 -> knn [label="no"]; llm -> sim; knn -> sim; sim -> out;
+}

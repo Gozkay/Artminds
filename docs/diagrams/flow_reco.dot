@@ -1,0 +1,4 @@
+digraph G { rankdir=TB; graph [fontname="Helvetica", bgcolor="white", pad=0.3]; node [fontname="Helvetica", fontsize=11, style="filled", fillcolor="#f6f1e4", color="#8a5a00"]; edge [fontname="Helvetica", fontsize=9, color="#555555"]; node [shape=box, style="rounded,filled"];
+ u [label="Request recommendations", shape=oval]; d1 [label="Signed in with\nfavourites, views or\npreferences?", shape=diamond]; pop [label="Popular works\n(views + 5 × favourites)"]; ints [label="Count interests from favourites (×3),\nviews (×1), stated preferences (×4)"]; sc [label="Score each unsaved artwork:\nΣ weight(category 3, style 2, colour 1.5,\ntag 1, medium 0.5, surface 0.3) × interest"]; rk [label="Rank, attach reason text"]; o [label="Return results", shape=oval, fillcolor="#e3f1e6"];
+ u -> d1; d1 -> pop [label="no"]; d1 -> ints [label="yes"]; ints -> sc -> rk -> o; pop -> o;
+}

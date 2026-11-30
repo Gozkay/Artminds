@@ -1,0 +1,6 @@
+digraph G { rankdir=LR; graph [fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.5]; node [fontname="Helvetica", fontsize=14, style="filled", fillcolor="#f6f1e4", color="#8a5a00"]; edge [fontname="Helvetica", fontsize=12, color="#555555"]; node [fontsize=15]
+ V [label="Visitor / Member", shape=box]; A [label="Administrator", shape=box];
+ S [label="0\nArtMind\nsystem", shape=circle, fillcolor="#fff3cf", width=1.7];
+ DB [label="Database + media", shape=cds, fillcolor="#e3f1e6", color="#2f7d4a"]; L [label="LLM / embeddings\n(optional)", shape=box, style="dashed,filled", fillcolor="#f3f3f3"];
+ V -> S [label="queries, uploads,\nchat, login"]; S -> V [label="paintings, results,\nanswers"]; A -> S [label="manage catalogue"]; S -> DB [dir=both]; S -> L [style=dashed, label="text"]; L -> S [style=dashed];
+}

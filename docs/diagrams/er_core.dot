@@ -1,0 +1,13 @@
+digraph G { rankdir=TB; graph [fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.5]; node [fontname="Helvetica", fontsize=14, style="filled", fillcolor="#f6f1e4", color="#8a5a00"]; edge [fontname="Helvetica", fontsize=12, color="#555555"]; node [shape=record, fontsize=13]; edge [arrowhead=crow, dir=both, arrowtail=tee];
+ User [label="{User|id\lusername\lemail\lpassword (hash)\ldate_joined\l}"];
+ Profile [label="{UserProfile|bio\lpreferred_styles\l}"];
+ Category [label="{Category|name\lslug\ldescription\l}"];
+ Artist [label="{Artist|name\lbiography\lcountry\l}"];
+ Artwork [label="{Artwork|title\ldescription\limage\lstyle\lsurface\lmedium\lcolor_family\ldominant_colors\lai_summary / source\lview_count\l}", fillcolor="#fff3cf"];
+ Tag [label="{Tag|name\l}"];
+ Fav [label="{Favourite|created_at\l}"];
+ Hist [label="{ViewingHistory|viewed_at\l}"];
+ Act [label="{UserActivity|action\ldetail\lcreated_at\l}"];
+ User -> Profile [arrowhead=none, label="1:1"]; Profile -> Category [label="prefers N:M"]; Category -> Artwork [label="1:N"]; Artist -> Artwork [label="1:N"]; Artwork -> Tag [label="N:M"];
+ User -> Fav [label="1:N"]; Fav -> Artwork [dir=back, label="N:1"]; User -> Hist [label="1:N"]; Hist -> Artwork [dir=back, label="N:1"]; User -> Act [label="0..N"]; Act -> Artwork [dir=back, label="0..N"];
+}
