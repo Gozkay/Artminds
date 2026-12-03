@@ -19,8 +19,8 @@ details page, dashboard, smart gallery, analytics).
 | Artwork summaries | Template built from metadata by default; LLM-written when a key is set. Label shown on the page. | Optional |
 | Analytics / insights | SQL aggregation of recorded view events and plain-language rules. No ML. | No |
 
-Set one key in `backend/.env` (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `OPENROUTER_API_KEY`; optionally `LLM_PROVIDER` and `LLM_MODEL`) and restart to switch the optional features to an LLM. Keys stay on the server and `.env` is git-ignored.
-For real embeddings also set `EMBEDDING_MODEL` (OpenAI: `text-embedding-3-small`; OpenRouter: `openai/text-embedding-3-small`) and run `python manage.py build_embeddings`. Then verify with `python manage.py check_llm`, which tests the connection, search interpretation, assistant, summaries and image classification one by one. OpenRouter example: `OPENROUTER_API_KEY=...` and `LLM_MODEL=openai/gpt-4o-mini`; image classification needs a vision-capable model.
+For a no-cost starting point, create an OpenRouter key and set `OPENROUTER_API_KEY` in `backend/.env`, with `LLM_PROVIDER=openrouter` and `LLM_MODEL=nvidia/nemotron-3.5-super-vl:free`. This free model supports chat and image understanding. Free models have usage limits and can be temporarily unavailable; check OpenRouter's current model list if this model changes. You can choose a different OpenRouter model by changing `LLM_MODEL`. Keys stay on the server and `.env` is git-ignored. Restart Django after changing them.
+Semantic embeddings are separate from the chat model. To use an embeddings API instead of the local TF-IDF + LSA index, configure a compatible `EMBEDDING_MODEL` and provider key, then run `python manage.py build_embeddings`. The selected free chat model already supports image understanding for recognition; provider and model availability can change, so check the current model listing when updating it.
 
 ## Project layout
 ```
@@ -101,4 +101,4 @@ cd backend && python manage.py test tests        # 34 automated API tests
 - Recommendation scoring loops over the catalogue in Python: fine for hundreds or low thousands of works, would need indexing/caching beyond that.
 
 ## Verification status
-See `docs/TESTING.md`. In short: 34 automated tests pass on PostgreSQL 16 and SQLite; a Playwright smoke run exercised login, search, favourites, assistant, recognition and a mobile layout in Chromium. **Not verified:** live calls to a real LLM provider (mocked in tests), browsers other than Chromium, production deployment, a formal accessibility audit.
+See `docs/TESTING.md`. The last recorded automated result is 34 backend tests passing on PostgreSQL 16 and SQLite, and a Playwright smoke run covering login, search, favourites, assistant, recognition and a 390 px mobile layout in Chromium. In this workspace on 3 December 2026, Django's system check and migration check passed, the frontend production build passed, and all five live OpenRouter checks passed (completion, search interpretation, assistant, summary and vision classification). The full automated suite and browser smoke test have not been rerun after the latest backend change. Embeddings API use, other browsers/devices, formal accessibility, performance and production deployment remain unverified.

@@ -79,14 +79,26 @@ def complete(system, messages, max_tokens=700, image=None):
             extra = {"HTTP-Referer": "http://localhost:5173", "X-Title": "ArtMind"}
         else:
             url, key, extra = "https://api.openai.com/v1/chat/completions", settings.OPENAI_API_KEY, {}
+        payload = {"model": model_name(), "max_tokens": max_tokens,
+                   "messages": [{"role": "system", "content": system}] + msgs}
+        if prov == "openrouter":
+            # Nemotron 3.5 Super VL spends the output allowance on hidden
+            # reasoning by default, which can leave message.content empty.
+            payload["max_tokens"] = max(max_tokens, 256)
+            if model_name() == "nvidia/nemotron-3.5-super-vl:free":
+                payload["reasoning"] = {"enabled": False}
         resp = requests.post(
             url,
             headers={"Authorization": f"Bearer {key}", "content-type": "application/json", **extra},
-            json={"model": model_name(), "max_tokens": max_tokens,
-                  "messages": [{"role": "system", "content": system}] + msgs},
+            json=payload,
             timeout=TIMEOUT)
         resp.raise_for_status()
-        return resp.json()["choices"][0]["message"]["content"].strip()
+        content = resp.json()["choices"][0]["message"].get("content")
+        if isinstance(content, list):
+            content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
+        if not isinstance(content, str) or not content.strip():
+            raise LLMError("The model returned no text response.")
+        return content.strip()
     except (requests.RequestException, KeyError, ValueError, IndexError) as exc:
         raise LLMError(str(exc)) from exc
 
