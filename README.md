@@ -54,7 +54,7 @@ python manage.py migrate
 python manage.py seed_data --demo-users   # 24 generated sample paintings + demo accounts
 python manage.py runserver          # http://127.0.0.1:8000
 ```
-Alternative to `migrate` + `seed_data`: restore `database/artmind_backup.sql` (`psql -U artmind_user -d artmind -f database/artmind_backup.sql`); the matching images are in `backend/media/`.
+The optional SQL backup contains the schema and public sample artwork data only; it excludes user accounts, tokens, chats and activity. For a clean setup, use `migrate` + `seed_data`, which generates the artwork images locally.
 For a quick look without PostgreSQL set `DB_ENGINE=sqlite` in `.env` (testing only; the specified database is PostgreSQL).
 
 ### 3. Frontend
@@ -65,11 +65,8 @@ cp .env.example .env                # VITE_API_URL=http://127.0.0.1:8000/api
 npm run dev                         # http://localhost:5173
 ```
 
-### Demo credentials (development only; change or delete before any real deployment)
-| Account | Username | Password |
-|---|---|---|
-| Demo user (has sample activity) | `demo` | `ArtMind@2026` |
-| Django admin (`/admin/`) | `admin` | `Admin@12345` |
+### Optional demo accounts
+`python manage.py seed_data --demo-users` creates local demo accounts and sample activity. Before running it, set `ARTMIND_ADMIN_PASSWORD` and `ARTMIND_DEMO_USER_PASSWORD` in `backend/.env`. There are no default public passwords; never commit the real values.
 
 ### Tests
 ```bash

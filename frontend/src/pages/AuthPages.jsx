@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { errorMessage } from "../api";
 import { useAuth } from "../AuthContext";
+import Icon from "../components/Icon";
 import Logo from "../components/Logo";
 import { ErrorBanner } from "../components/ui";
 import { useGet, useTitle } from "../hooks";
@@ -26,9 +27,27 @@ function Shell({ title, subtitle, children }) {
   );
 }
 
-const Field = ({ label, id, ...p }) => (
-  <div><label htmlFor={id} className="mb-1 block text-sm font-medium">{label}</label><input id={id} className="input" {...p} /></div>
-);
+function Field({ label, id, type, ...props }) {
+  const [visible, setVisible] = useState(false);
+  const isPassword = type === "password";
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1 block text-sm font-medium">{label}</label>
+      <div className={isPassword ? "relative" : undefined}>
+        <input id={id} type={isPassword && visible ? "text" : type}
+          className={`input ${isPassword ? "pr-12" : ""}`} {...props} />
+        {isPassword && (
+          <button type="button" className="absolute inset-y-0 right-2 my-auto grid h-9 w-9 place-items-center rounded-lg text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+            onClick={() => setVisible((value) => !value)}
+            aria-label={visible ? "Hide password" : "Show password"}
+            aria-pressed={visible} aria-controls={id}>
+            <Icon name={visible ? "eyeOff" : "eye"} size={19} />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function Login() {
   useTitle("Sign in");

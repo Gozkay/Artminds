@@ -1,9 +1,10 @@
+import os
 import random
 from datetime import timedelta
 
 from django.contrib.auth import get_user_model
 from django.core.files.base import ContentFile
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 from django.utils.text import slugify
 from PIL import Image
@@ -99,11 +100,22 @@ class Command(BaseCommand):
 
     def _demo(self):
         User = get_user_model()
-        if not User.objects.filter(username="admin").exists():
-            User.objects.create_superuser("admin", "admin@artmind.local", "Admin@12345")
+        needs_admin = not User.objects.filter(username="admin").exists()
+        needs_demo = not User.objects.filter(username="demo").exists()
+        required_passwords = []
+        if needs_admin and not os.getenv("ARTMIND_ADMIN_PASSWORD"):
+            required_passwords.append("ARTMIND_ADMIN_PASSWORD")
+        if needs_demo and not os.getenv("ARTMIND_DEMO_USER_PASSWORD"):
+            required_passwords.append("ARTMIND_DEMO_USER_PASSWORD")
+        if required_passwords:
+            names = ", ".join(required_passwords)
+            raise CommandError(f"Set {names} locally in backend/.env before using --demo-users.")
+
+        if needs_admin:
+            User.objects.create_superuser("admin", "admin@artmind.local", os.environ["ARTMIND_ADMIN_PASSWORD"])
         demo, made = User.objects.get_or_create(username="demo", defaults={"email": "demo@artmind.local"})
         if made:
-            demo.set_password("ArtMind@2026")
+            demo.set_password(os.environ["ARTMIND_DEMO_USER_PASSWORD"])
             demo.save()
         profile = get_profile(demo)
         profile.preferred_categories.set(Category.objects.filter(slug__in=["landscape", "abstract"]))
@@ -129,4 +141,4 @@ class Command(BaseCommand):
             if owner:
                 hist = ViewingHistory.objects.create(user=demo, artwork=art)
                 ViewingHistory.objects.filter(pk=hist.pk).update(viewed_at=when)
-        self.stdout.write("Demo users: admin / Admin@12345 and demo / ArtMind@2026 (development only).")
+        self.stdout.write("Optional demo users and sample activity created. Credentials are set by local environment variables.")
